@@ -122,7 +122,7 @@ function App() {
             </ProtectedRoute>
           }
         >
-          <Route index element={<Profile />} />
+          <Route path="" element={<Profile />} />
         </Route>
 
         <Route
@@ -133,7 +133,7 @@ function App() {
             </ProtectedRoute>
           }
         >
-          <Route index element={<Notifications />} />
+          <Route path="" element={<Notifications />} />
         </Route>
 
         {/* Fallback */}

@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { login, reset } from "../store/slices/authSlice";
-import { Scale, Mail, Lock, AlertCircle } from "lucide-react";
+import { login, reset } from "../../store/slices/authSlice";
+import { Mail, Lock, AlertCircle } from "lucide-react";
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -45,130 +45,124 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex items-center justify-center px-4">
-      <div className="max-w-md w-full">
-        {/* Logo */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center">
-            <Scale className="h-12 w-12 text-indigo-600" />
-          </div>
-          <h2 className="mt-4 text-3xl font-bold text-gray-900">
-            Welcome Back
-          </h2>
-          <p className="mt-2 text-gray-600">Sign in to access your account</p>
+    <div
+      style={{
+        minHeight: "100vh",
+        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+      }}
+      className="d-flex align-items-center justify-content-center p-3"
+    >
+      <div className="w-100" style={{ maxWidth: "450px" }}>
+        {/* Header */}
+        <div className="text-center mb-4">
+          <h2 className="h2 fw-bold text-white mb-2">Welcome Back</h2>
+          <p className="text-white-50">Sign in to access your legal workspace</p>
         </div>
 
-        {/* Form */}
-        <div className="bg-white rounded-2xl shadow-xl p-8">
-          {isError && (
-            <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-red-600 mt-0.5" />
-              <p className="text-sm text-red-600">{message}</p>
-            </div>
-          )}
-
-          <form onSubmit={onSubmit} className="space-y-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Email Address
-              </label>
-              <div className="relative">
-                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={onChange}
-                  required
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
-                  placeholder="Enter your email"
-                />
+        {/* Form Container */}
+        <div className="card shadow-lg border-0 rounded-4">
+          <div className="card-body p-5">
+            {isError && (
+              <div className="alert alert-danger alert-dismissible fade show d-flex align-items-start" role="alert">
+                <AlertCircle className="me-3 flex-shrink-0" size={20} style={{ marginTop: "4px" }} />
+                <div>
+                  <strong>Error!</strong> {message}
+                </div>
+                <button
+                  type="button"
+                  className="btn-close"
+                  data-bs-dismiss="alert"
+                  aria-label="Close"
+                ></button>
               </div>
-            </div>
+            )}
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Password
-              </label>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
-                <input
-                  type="password"
-                  name="password"
-                  value={formData.password}
-                  onChange={onChange}
-                  required
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:border-transparent"
-                  placeholder="Enter your password"
-                />
+            <form onSubmit={onSubmit}>
+              {/* Email Field */}
+              <div className="mb-4">
+                <label className="form-label fw-semibold text-dark">Email Address</label>
+                <div className="input-group">
+                  <span className="input-group-text bg-light border-0">
+                    <Mail size={18} className="text-primary" />
+                  </span>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={onChange}
+                    required
+                    className="form-control border-0 bg-light"
+                    placeholder="you@example.com"
+                  />
+                </div>
               </div>
-            </div>
 
-            <div className="flex items-center justify-between">
-              <label className="flex items-center">
-                <input
-                  type="checkbox"
-                  className="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
-                />
-                <span className="ml-2 text-sm text-gray-600">Remember me</span>
-              </label>
-              <Link
-                to="/forgot-password"
-                className="text-sm text-indigo-600 hover:text-indigo-700"
+              {/* Password Field */}
+              <div className="mb-4">
+                <label className="form-label fw-semibold text-dark">Password</label>
+                <div className="input-group">
+                  <span className="input-group-text bg-light border-0">
+                    <Lock size={18} className="text-primary" />
+                  </span>
+                  <input
+                    type="password"
+                    name="password"
+                    value={formData.password}
+                    onChange={onChange}
+                    required
+                    className="form-control border-0 bg-light"
+                    placeholder="Enter your password"
+                  />
+                </div>
+              </div>
+
+              {/* Remember & Forgot */}
+              <div className="d-flex justify-content-between align-items-center mb-4">
+                <div className="form-check">
+                  <input className="form-check-input" type="checkbox" id="rememberMe" />
+                  <label className="form-check-label" htmlFor="rememberMe">
+                    Remember me
+                  </label>
+                </div>
+                <Link to="/forgot-password" className="text-decoration-none text-primary small fw-semibold">
+                  Forgot password?
+                </Link>
+              </div>
+
+              {/* Login Button */}
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="btn btn-primary w-100 fw-semibold py-2 mb-3"
+                style={{
+                  background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                  border: "none",
+                }}
               >
-                Forgot password?
-              </Link>
-            </div>
+                {isLoading ? (
+                  <>
+                    <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                    Signing in...
+                  </>
+                ) : (
+                  "Sign In"
+                )}
+              </button>
+            </form>
 
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {isLoading ? (
-                <span className="flex items-center justify-center">
-                  <svg
-                    className="animate-spin h-5 w-5 mr-3"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                      fill="none"
-                    />
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    />
-                  </svg>
-                  Signing in...
-                </span>
-              ) : (
-                "Sign In"
-              )}
-            </button>
-          </form>
-
-          <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600">
+            {/* Signup Link */}
+            <p className="text-center text-muted mb-0">
               Don't have an account?{" "}
-              <Link
-                to="/signup"
-                className="text-indigo-600 hover:text-indigo-700 font-medium"
-              >
+              <Link to="/signup" className="text-primary fw-semibold text-decoration-none">
                 Sign up here
               </Link>
             </p>
           </div>
         </div>
 
-        <div className="mt-8 text-center">
-          <Link to="/" className="text-sm text-gray-600 hover:text-gray-900">
+        {/* Back Link */}
+        <div className="text-center mt-4">
+          <Link to="/" className="text-white-50 text-decoration-none small">
             ← Back to home
           </Link>
         </div>

@@ -1,8 +1,8 @@
+/* App styles - keep minimal to not conflict with Tailwind */
+
+/* Remove default root restrictions */
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  width: 100%;
 }
 
 .logo {
